@@ -1,0 +1,26 @@
+﻿@using ExoViewModel.Models.Formation
+@model IEnumerable<ListItemViewModel>
+
+<h1>Liste des formations</h1>
+<a href="#">Ajouter une nouvelle formation ?</a>
+<table>
+    <thead>
+        <tr>
+            <td>Nom Formation</td>
+            <td>Nombre d'élèves</td>
+            <td>Nom de la référente</td>
+            <td>Actions</td>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach(ListItemViewModel liModel in Model)
+    {
+        <tr>
+                <td>@liModel.FormationName</td>
+                <td>@liModel.StudentCount</td>
+                <td>@liModel.ReferentName</td>
+                <td><a href="/formation/details/@liModel.FormationName">Plus de détails</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

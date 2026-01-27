@@ -1,0 +1,16 @@
+﻿@using ExoViewModel.Models.Formation
+@model DetailsViewModel
+
+<h1>@Model.FormationName</h1>
+<h2>Référente : @Model.ReferentName</h2>
+<p>La formation se déroule du @Model.StartDate.ToShortDateString() au @Model.EndDate.ToShortDateString().</p>
+<p>Il y a actullement @Model.StudentCount étudiante@(Model.StudentCount>1?"s":"").</p>
+@if(Model.StudentCount > 0)
+{
+    <ul>
+        @foreach(string name in Model.Students)
+        {
+            <li>@name</li>   
+        }
+    </ul>
+}
